@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="urdf_file" default="robot_rviz.urdf"/>
+    
+    <param name="robot_description" textfile="$(find mobile_robot_1)/urdf/$(arg urdf_file)"/>
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher_node">
+
+    </node>
+
+    <node pkg="joint_state_publisher" type="joint_state_publisher" name="joint_state_publisher_node">
+
+    </node>
+
+    <node pkg="tf" type="static_transform_publisher" name="static_transform_node" args="0 0 0 0 0 0 map base_footprint 100">
+
+    </node>
+</launch>
