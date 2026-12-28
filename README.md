@@ -153,7 +153,7 @@ The same robot model can be used in different TF configurations. The following d
 
 A standalone visualization does not estimate odometry or localization. The `joint_state_publisher` supplies movable-joint values for visualization, while `robot_state_publisher` uses the URDF and joint states to publish robot-link transforms.
 
-![TF tree for URDF visualization in RViz](docs/images/01_simple_urdf_rviz.png)
+![TF tree for URDF visualization in RViz](01_simple_urdf_rviz.png)
 
 **In this repository:** `robot_rviz.launch` directly publishes `map → base_footprint` as a fixed transform. It does not create an `odom` frame in this visualization-only case.
 
@@ -164,7 +164,7 @@ A standalone visualization does not estimate odometry or localization. The `join
 
 The Gazebo diff-drive plugin publishes `odom → base_footprint` and, when enabled, the two drive-wheel joint states. `robot_state_publisher` publishes the URDF link transforms.
 
-![TF tree for URDF in Gazebo](docs/images/02_urdf_gazebo.png)
+![TF tree for URDF in Gazebo](02_urdf_gazebo.png)
 
 A fixed `map → odom` transform may be added for a simple RViz reference when no SLAM or localization node is running. Do not keep that static transform when GMapping or AMCL is responsible for publishing the same transform.
 
@@ -175,7 +175,7 @@ A fixed `map → odom` transform may be added for a simple RViz reference when n
 
 GMapping estimates the robot pose relative to the map and publishes `map → odom`. The Gazebo diff-drive plugin continues to provide `odom → base_footprint`.
 
-![TF tree for Gazebo with GMapping](docs/images/03_gazebo_gmapping.png)
+![TF tree for Gazebo with GMapping](03_gazebo_gmapping.png)
 
 </details>
 
@@ -184,7 +184,7 @@ GMapping estimates the robot pose relative to the map and publishes `map → odo
 
 AMCL estimates the robot pose in the known map and publishes `map → odom`. The Gazebo diff-drive plugin provides `odom → base_footprint`; the robot model transforms are supplied by `robot_state_publisher`.
 
-![TF tree for Gazebo with AMCL navigation](docs/images/04_gazebo_amcl_navigation.png)
+![TF tree for Gazebo with AMCL navigation](04_gazebo_amcl_navigation.png)
 
 </details>
 
